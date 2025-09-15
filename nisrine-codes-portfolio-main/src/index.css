@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design System - Professional Portfolio 
+All colors MUST be HSL. Bleu nuit, ardoise, blanc palette with subtle accents.
+*/
+
+@layer base {
+  :root {
+    /* Core Brand Colors - Professional Blue Night Palette */
+    --background: 0 0% 100%;
+    --foreground: 220 40% 8%;
+    
+    /* Brand Primary - Deep Professional Blue */
+    --primary: 220 50% 15%;
+    --primary-foreground: 0 0% 98%;
+    --primary-glow: 220 80% 60%;
+    
+    /* Secondary - Sophisticated Slate */
+    --secondary: 210 20% 40%;
+    --secondary-foreground: 0 0% 98%;
+    
+    /* Accent - Vibrant Professional Blue */
+    --accent: 220 80% 60%;
+    --accent-foreground: 0 0% 98%;
+    --accent-soft: 220 60% 95%;
+
+    /* Surface Colors */
+    --card: 0 0% 100%;
+    --card-foreground: 220 40% 8%;
+    --card-hover: 220 20% 98%;
+    
+    /* Interactive Elements */
+    --muted: 210 20% 96%;
+    --muted-foreground: 210 15% 50%;
+    
+    /* UI Elements */
+    --border: 210 20% 90%;
+    --input: 210 20% 95%;
+    --ring: 220 80% 60%;
+    
+    /* Status Colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 98%;
+    
+    /* Professional Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(220, 50%, 15%), hsl(220, 40%, 25%));
+    --gradient-accent: linear-gradient(135deg, hsl(220, 80%, 60%), hsl(220, 70%, 70%));
+    --gradient-subtle: linear-gradient(180deg, hsl(0, 0%, 100%), hsl(220, 20%, 98%));
+    
+    /* Professional Shadows */
+    --shadow-elegant: 0 10px 30px -10px hsl(220, 50%, 15% / 0.1);
+    --shadow-card: 0 4px 20px -4px hsl(220, 50%, 15% / 0.08);
+    --shadow-accent: 0 8px 25px -8px hsl(220, 80%, 60% / 0.3);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark Mode - Professional Night Theme */
+    --background: 220 50% 5%;
+    --foreground: 0 0% 95%;
+    
+    /* Brand Colors Adjusted for Dark */
+    --primary: 220 80% 70%;
+    --primary-foreground: 220 50% 5%;
+    --primary-glow: 220 90% 80%;
+    
+    --secondary: 210 20% 70%;
+    --secondary-foreground: 220 50% 8%;
+    
+    --accent: 220 90% 70%;
+    --accent-foreground: 220 50% 5%;
+    --accent-soft: 220 40% 15%;
+    
+    /* Surface Colors */
+    --card: 220 40% 8%;
+    --card-foreground: 0 0% 95%;
+    --card-hover: 220 40% 12%;
+    
+    /* Interactive Elements */
+    --muted: 220 30% 15%;
+    --muted-foreground: 210 20% 70%;
+    
+    /* UI Elements */
+    --border: 220 30% 20%;
+    --input: 220 30% 15%;
+    --ring: 220 80% 70%;
+    
+    /* Status Colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 142 76% 50%;
+    --success-foreground: 0 0% 98%;
+    
+    /* Dark Mode Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(220, 40%, 8%), hsl(220, 50%, 15%));
+    --gradient-accent: linear-gradient(135deg, hsl(220, 80%, 70%), hsl(220, 90%, 80%));
+    --gradient-subtle: linear-gradient(180deg, hsl(220, 40%, 8%), hsl(220, 35%, 12%));
+    
+    /* Dark Mode Shadows */
+    --shadow-elegant: 0 10px 30px -10px hsl(220, 80%, 10% / 0.4);
+    --shadow-card: 0 4px 20px -4px hsl(220, 80%, 10% / 0.3);
+    --shadow-accent: 0 8px 25px -8px hsl(220, 80%, 70% / 0.2);
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    @apply font-semibold;
+  }
+}
+
+@layer components {
+  /* Professional Button Variants */
+  .btn-hero {
+    @apply bg-gradient-primary text-primary-foreground hover:shadow-accent transition-all duration-300 transform hover:scale-105;
+  }
+  
+  .btn-outline-hero {
+    @apply border-2 border-accent text-accent hover:bg-accent hover:text-accent-foreground transition-all duration-300;
+  }
+  
+  /* Professional Cards */
+  .card-elegant {
+    @apply bg-card border border-border rounded-lg shadow-card hover:shadow-elegant transition-all duration-300 hover:scale-[1.02];
+  }
+  
+  /* Section Styles */
+  .section-gradient {
+    background: var(--gradient-subtle);
+  }
+  
+  /* Professional Animations */
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+  
+  .animate-slide-in-right {
+    animation: slideInRight 0.6s ease-out forwards;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .shadow-professional {
+    box-shadow: var(--shadow-elegant);
+  }
+}
+
+/* Professional Keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
